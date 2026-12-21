@@ -4,6 +4,12 @@ A pixel-art crab on your Corsair keyboard's screen that acts out what Claude Cod
 
 ![Overview](docs/gifs/overview.gif)
 
+## On the keyboard
+
+![Crab napping on a Vanguard Air 99 screen](docs/on-the-keyboard.jpg)
+
+Running on a Corsair Vanguard Air 99.
+
 ## What it shows
 
 | | | |

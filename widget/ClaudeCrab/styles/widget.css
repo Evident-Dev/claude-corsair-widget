@@ -1,0 +1,39 @@
+html, body { margin: 0; height: 100%; background: #0d0f14; overflow: hidden; }
+#screen { position: relative; width: 100%; height: 100%; --crab: #D97757; }
+#scene { position: absolute; left: 0; right: 0; top: 17%; bottom: 13%; width: 100%; height: 70%; }
+#caption, #detail {
+  position: absolute; left: 4%; right: 4%; text-align: center;
+  font-family: "Segoe UI", Roboto, sans-serif; line-height: 1.15;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#caption { top: 2%; font-size: 12vh; font-weight: 700; color: #e6e8ec; }
+#detail { bottom: 2%; font-size: 8.5vh; font-weight: 600; color: #8b949e; }
+#frame-rate {
+  position: absolute; left: 0; right: 0; top: 45%; z-index: 1; text-align: center;
+  background: rgba(13, 15, 20, 0.85);
+  font: 600 7vh "Segoe UI", Roboto, sans-serif; color: #7ee787;
+}
+
+/* Helper crabs (subagents) */
+.helper-hat-explore { fill: #26A58A; }
+.helper-hat-plan { fill: #426BFC; }
+.helper-hat-general { fill: #FFBF00; }
+.scene[data-two="1"] .helper-thinking .arm-right, .scene[data-two="1"] .helper-planning .arm-right { transform: translateY(-1px); }
+.scene[data-two="1"] .helper-reading .helper-prop { transform: translateX(1px); }
+.scene[data-two="1"] .helper-editing .arm-left, .scene[data-two="0"] .helper-editing .arm-right { transform: translateY(1px); }
+.scene[data-two="1"] .helper-terminal .arm-right { transform: translateY(1px); }
+.scene[data-four="0"] .helper-web .helper-body { transform: translateX(-1px); }
+.scene[data-four="2"] .helper-web .helper-body { transform: translateX(1px); }
+.scene[data-two="1"] .helper-connector .helper-body, .scene[data-two="1"] .helper-task-done .helper-body,
+.scene[data-two="1"] .helper-test-pass .helper-body, .scene[data-two="1"] .helper-git .helper-body { transform: translateY(-2px); }
+.scene[data-two="1"] .helper-testing .arm-right, .scene[data-two="1"] .helper-installing .arm-right, .scene[data-two="1"] .helper-shipping .arm-right { transform: translateY(-2px); }
+.scene[data-two="0"] :is(.helper-failed, .helper-test-fail, .helper-dizzy) .helper-body { transform: translateX(-2px); }
+.scene[data-two="1"] :is(.helper-failed, .helper-test-fail, .helper-dizzy) .helper-body { transform: translateX(2px); }
+/* Walks in from the right over the first four poses */
+.helper-joining .helper-body { transform: translateX(calc(max(4 - var(--eight), 0) * 8px)); }
+.scene[data-two="1"] .helper-joining .legs, .scene[data-two="1"] .helper-handoff .legs { transform: translateX(1px); }
+/* Holds up the result, then walks off to the right */
+.helper-handoff .helper-body { transform: translateX(calc(max(var(--eight) - 3, 0) * 12px)); }
+.more-badge { fill: #426BFC; }
+.more-text { fill: #FFFFFF; font: 700 7px "Segoe UI", Roboto, sans-serif; }
+

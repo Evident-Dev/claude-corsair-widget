@@ -1,0 +1,33 @@
+{
+  "author": "Evident-Dev",
+  "id": "com.evidentdev.claudecrab",
+  "name": "Claude Crab",
+  "description": "Shows what Claude Code is doing, with a crab for each subagent.",
+  "version": "1.0.0",
+  "preview_icon": "resources/icon.svg",
+  "min_app_version": "5.47",
+  "min_framework_version": "1.0.0",
+  "os": [
+    {
+      "platform": "windows"
+    }
+  ],
+  "supported_devices": [
+    {
+      "type": "keyboard_lcd"
+    }
+  ],
+  "interactive": false,
+  "permissions": [
+    {
+      "type": "url",
+      "domain": "localhost",
+      "port": 47821
+    },
+    {
+      "type": "url",
+      "domain": "127.0.0.1",
+      "port": 47821
+    }
+  ]
+}

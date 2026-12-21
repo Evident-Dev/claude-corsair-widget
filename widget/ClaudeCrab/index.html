@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>'Claude Crab'</title>
+<link rel="icon" type="image/svg+xml" href="resources/icon.svg" />
+<meta name="x-icue-property" content="crabColor" data-label="'Crab color'" data-type="color" data-default="'#D97757'" />
+<meta name="x-icue-property" content="showFrameRate" data-label="'Frame rate counter'" data-type="tab-buttons" data-values="[{'key':'off','value':'Off'},{'key':'on','value':'On'}]" data-default="'off'" />
+<script id="x-icue-groups" type="application/json">
+[
+  { "title": "'Crab'", "properties": ["crabColor"] },
+  { "title": "'Testing'", "properties": ["showFrameRate"] }
+]
+</script>
+<link rel="stylesheet" href="styles/scenes.css" />
+<link rel="stylesheet" href="styles/widget.css" />
+</head>
+<body>
+<div id="screen">
+<div id="caption"></div>
+<div id="detail"></div>
+<div id="frame-rate" hidden="hidden"></div>
+<svg id="scene" class="scene" viewBox="0 0 64 40" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg>
+</div>
+<script src="scripts/scenes.js"></script>
+<script src="scripts/widget.js"></script>
+</body>
+</html>

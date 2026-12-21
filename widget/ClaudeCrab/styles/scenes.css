@@ -1,0 +1,176 @@
+/* Poses step with --two, --four and --eight (and matching data attributes), set from the widget's pose clock */
+.scene g, .scene path { transform-box: fill-box; transform-origin: center; }
+.scene .place { transform-box: view-box; transform-origin: 0 0; }
+.crab { fill: var(--crab); }
+.eyes { fill: #141413; }
+.ground { fill: #2b2f3a; }
+
+/* Shared: things that pop in one by one over four poses */
+.step-1, .step-2, .step-3 { opacity: 0; }
+.scene:not([data-four="0"]) .step-1,
+.scene[data-four="2"] .step-2, .scene[data-four="3"] .step-2,
+.scene[data-four="3"] .step-3 { opacity: 1; }
+
+/* Shared: a blink on the last pose of eight, unless the scene moves the eyes itself */
+.scene[data-eight="7"] :where(.main-scene:not(.dozing):not(.reading):not(.interrupted):not(.dizzy)) .eyes { transform: scaleY(.5); }
+
+/* Shared: sweat drop on long turns */
+.scene[data-two="1"] .sweat { transform: translateY(1px); }
+
+/* Shared: confetti falls in steps, each piece starting at its own offset */
+.confetti { transform: translateY(calc(mod(var(--eight) + var(--offset, 0), 8) * 4px)); }
+
+/* Thinking */
+.scene[data-two="1"] .thinking .body { transform: translateY(-1px); }
+.scene[data-two="0"] .thinking .arm-right { transform: translateY(-1px); }
+
+/* Reading */
+.scene[data-two="1"] .reading .magnifier { transform: translateX(-3px); }
+.scene[data-two="1"] .reading .eyes { transform: translateX(1px); }
+
+/* Editing */
+.scene[data-two="1"] .editing .arm-left { transform: translateY(1px); }
+.scene[data-two="0"] .editing .arm-right { transform: translateY(1px); }
+
+/* Running a command */
+.scene[data-two="1"] .terminal .arm-left { transform: translateY(1px); }
+.scene[data-two="1"] .terminal .cursor { opacity: 0; }
+
+/* Web */
+.scene[data-four="0"] .web .body { transform: translateX(-2px); }
+.scene[data-four="2"] .web .body { transform: translateX(2px); }
+.scene[data-two="1"] .web .land { transform: translateX(1px); }
+
+/* Planning */
+.scene[data-two="1"] .planning .arm-right { transform: translateY(-1px); }
+
+/* Connector */
+.connector .pulse { transform: translateX(calc(var(--four) * 4px)); }
+.connector .pulse-late { transform: translateX(calc(mod(var(--four) + 2, 4) * 4px)); }
+.scene[data-two="1"] .connector .body { transform: translateY(-1px); }
+
+/* Running tests */
+.scene[data-two="1"] .testing .arm-right { transform: translateY(-1px); }
+.scene[data-two="1"] .testing .body { transform: translateX(1px); }
+
+/* Committing or pushing */
+.scene[data-two="1"] .git .arrow { transform: translateY(-2px); }
+.scene[data-two="1"] .git .arm-right, .scene[data-two="1"] .git .arm-left { transform: translateY(-1px); }
+
+/* Installing */
+.scene[data-two="1"] .installing .lid { transform: translateY(-2px) rotate(-8deg); }
+.scene[data-two="0"] .installing .arm-right { transform: translateY(-1px); }
+
+/* Deploying */
+.shipping .rocket { transform: translateY(calc(var(--four) * -1px)); }
+.scene[data-two="1"] .shipping .flame { transform: scaleY(1.6); transform-origin: top; }
+.scene[data-two="1"] .shipping .arm-right { transform: translateY(-2px); }
+
+/* Needs permission */
+.scene[data-two="1"] .permission .alarm { opacity: 0; }
+.scene[data-two="1"] .permission .body { transform: translateY(-1px); }
+.scene[data-two="1"] .permission .arm-left, .scene[data-two="1"] .permission .arm-right { transform: translateY(-3px); }
+.scene[data-two="0"] .permission .exclaim { transform: translateY(-1px); }
+
+/* Waiting */
+.scene[data-four="1"] .waiting .sign { transform: translateX(1px); }
+.scene[data-four="3"] .waiting .sign { transform: translateX(-1px); }
+
+/* Tool failed */
+.scene[data-eight="0"] .failed .body, .scene[data-eight="2"] .failed .body { transform: translateX(-1px); }
+.scene[data-eight="1"] .failed .body { transform: translateX(1px); }
+.failed .smoke { opacity: 0; }
+.scene:not([data-four="0"]) .failed .smoke { opacity: 1; transform: translateY(calc((var(--four) - 1) * -3px)); }
+.scene[data-two="1"] .failed .cross { opacity: 0; }
+
+/* Tests failed */
+.scene[data-two="0"] .test-fail .body { transform: translateX(-1px); }
+.scene[data-two="1"] .test-fail .body { transform: translateX(1px); }
+.scene[data-two="1"] .test-fail .cross { opacity: .35; }
+
+/* Tests passed */
+.scene[data-two="1"] .test-pass .body { transform: translateY(-2px); }
+.scene[data-two="1"] .test-pass .arm-left, .scene[data-two="1"] .test-pass .arm-right { transform: translateY(-3px); }
+.scene[data-two="0"] .test-pass .big-check { transform: scale(1.15); }
+
+/* Fireworks after a commit or push: bursts open over four poses, offset from each other */
+.fireworks .ray { opacity: 0; }
+.scene[data-four="1"] .fireworks .burst-1 .ray, .scene[data-four="3"] .fireworks .burst-2 .ray { opacity: 1; transform: translate(calc(var(--dx) / 2), calc(var(--dy) / 2)); }
+.scene[data-four="2"] .fireworks .burst-1 .ray, .scene[data-four="0"] .fireworks .burst-2 .ray { opacity: 1; transform: translate(var(--dx), var(--dy)); }
+.scene[data-two="1"] .fireworks .arm-left, .scene[data-two="1"] .fireworks .arm-right { transform: translateY(-3px); }
+
+/* Dizzy and API error: stars circle the head */
+.star { transform: translate(-7px, 0); }
+.scene[data-four="1"] .star { transform: translate(0, -2px); }
+.scene[data-four="2"] .star { transform: translate(7px, 0); }
+.scene[data-four="3"] .star { transform: translate(0, 2px); }
+.star-late, .scene[data-four="0"] .star-late { transform: translate(7px, 0); }
+.scene[data-four="1"] .star-late { transform: translate(0, 2px); }
+.scene[data-four="2"] .star-late { transform: translate(-7px, 0); }
+.scene[data-four="3"] .star-late { transform: translate(0, -2px); }
+.scene[data-two="1"] .dizzy .body { transform: rotate(-4deg); }
+.scene[data-two="0"] .dizzy .body { transform: rotate(4deg); }
+.scene[data-two="1"] .api-error .legs { transform: translateX(1px); }
+
+/* Interrupted */
+.scene[data-eight="0"] .interrupted .body { transform: translateY(-4px); }
+.interrupted .lines { opacity: 0; }
+.scene[data-eight="0"] .interrupted .lines, .scene[data-eight="1"] .interrupted .lines { opacity: 1; }
+
+/* Session starts */
+.session-start .rise { transform: translateY(calc(max(3 - var(--eight), 0) * 4.5px)); }
+
+/* Compacting */
+.compacting .pile { transform-origin: bottom; }
+.scene[data-eight="1"] .compacting .pile, .scene[data-eight="6"] .compacting .pile { transform: scaleY(.73); }
+.scene[data-eight="2"] .compacting .pile { transform: scaleY(.53); }
+.scene[data-eight="3"] .compacting .pile, .scene[data-eight="4"] .compacting .pile, .scene[data-eight="5"] .compacting .pile { transform: scaleY(.33); }
+.scene[data-two="1"] .compacting .arm-right { transform: translateY(1px); }
+
+/* Switching models */
+.model-switch .hat-new { opacity: 0; }
+.scene[data-eight="0"] .model-switch .hat-old { transform: translateY(-3px); }
+.scene[data-eight="4"] .model-switch .hat-old, .scene[data-eight="5"] .model-switch .hat-old,
+.scene[data-eight="6"] .model-switch .hat-old, .scene[data-eight="7"] .model-switch .hat-old { opacity: 0; }
+.scene[data-eight="4"] .model-switch .hat-new { opacity: 1; transform: translateY(-3px); }
+.scene[data-eight="5"] .model-switch .hat-new, .scene[data-eight="6"] .model-switch .hat-new,
+.scene[data-eight="7"] .model-switch .hat-new { opacity: 1; }
+
+/* Task completed: crouch, jump, badge bursts, land */
+.scene[data-eight="0"] .task-done .body { transform: translateY(1px) scaleY(.85); }
+.scene[data-eight="1"] .task-done .body { transform: translateY(-4px); }
+.scene[data-eight="2"] .task-done .body { transform: translateY(-5px); }
+.scene[data-eight="3"] .task-done .body { transform: translateY(-2px); }
+.scene[data-eight="1"] .task-done .arm-left, .scene[data-eight="1"] .task-done .arm-right,
+.scene[data-eight="2"] .task-done .arm-left, .scene[data-eight="2"] .task-done .arm-right { transform: translateY(-3px); }
+.task-done .badge { transform: scale(0); }
+.scene[data-eight="2"] .task-done .badge { transform: scale(1.25); }
+.scene[data-eight="3"] .task-done .badge, .scene[data-eight="4"] .task-done .badge,
+.scene[data-eight="5"] .task-done .badge, .scene[data-eight="6"] .task-done .badge { transform: none; }
+.task-done .spark { opacity: 0; }
+.scene[data-eight="2"] .task-done .spark { opacity: 1; transform: translate(calc(var(--dx) / 2), calc(var(--dy) / 2)); }
+.scene[data-eight="3"] .task-done .spark { opacity: 1; transform: translate(var(--dx), var(--dy)); }
+
+/* Finished: dance */
+.finished .body { transform: translate(-2px, 0); }
+.scene[data-four="1"] .finished .body { transform: translate(-1px, -2px); }
+.scene[data-four="2"] .finished .body { transform: translate(2px, 0); }
+.scene[data-four="3"] .finished .body { transform: translate(1px, -2px); }
+.scene[data-two="0"] .finished .arm-left { transform: translateY(-3px); }
+.scene[data-two="1"] .finished .arm-right { transform: translateY(-3px); }
+
+/* Idle: breathing, looking around, and the sky */
+.scene[data-four="2"] .idle .body, .scene[data-four="3"] .idle .body { transform: translateY(-1px); }
+.scene[data-eight="4"] .rested .eyes, .scene[data-eight="5"] .rested .eyes { transform: translateX(1px); }
+.scene[data-four="2"] .dozing .body, .scene[data-four="3"] .dozing .body { transform: translateY(1px) scaleY(.94); }
+.snore { transform: translate(calc(mod(var(--eight) + var(--offset, 0), 8) * .5px), calc(mod(var(--eight) + var(--offset, 0), 8) * -1px)); }
+.scene[data-two="1"] .twinkle { opacity: .3; }
+.scene[data-two="0"] .twinkle-late { opacity: .3; }
+.scene[data-two="1"] .twinkle-late { opacity: 1; }
+.scene[data-two="1"] .rays { opacity: 0; }
+.cloud { transform: translateX(calc(mod(var(--eight) + var(--offset, 0), 8) * .5px)); }
+.drop { transform: translateY(calc(mod(var(--eight) + var(--offset, 0), 8) * 3px)); }
+.flake { transform: translate(calc(mod(var(--four) + var(--offset, 0), 4) * .5px - 1px), calc(mod(var(--eight) + var(--offset, 0), 8) * 3px)); }
+.flash, .bolt { opacity: 0; }
+.scene[data-eight="0"] .flash, .scene[data-eight="0"] .bolt, .scene[data-eight="1"] .bolt { opacity: 1; }
+.fog { transform: translateX(calc(mod(var(--eight), 8) * 1px - 4px)); }
